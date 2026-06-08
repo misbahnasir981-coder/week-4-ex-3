@@ -1,69 +1,108 @@
-# Prerequisites
-*.d
+#include <iostream>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+class Inventory
+{
+private:
+    int itemNumber;
+    int quantity;
+    double cost;
+    double totalCost;
 
-# Precompiled Headers
-*.gch
-*.pch
+public:
+    Inventory()
+    {
+        itemNumber = 0;
+        quantity = 0;
+        cost = 0;
+        totalCost = 0;
+    }
 
-# Linker files
-*.ilk
+    Inventory(int item, int qty, double c)
+    {
+        setItemNumber(item);
+        setQuantity(qty);
+        setCost(c);
+        setTotalCost();
+    }
 
-# Debugger Files
-*.pdb
+    void setItemNumber(int item)
+    {
+        while (item < 0)
+        {
+            cout << "Item number cannot be negative. Enter again: ";
+            cin >> item;
+        }
+        itemNumber = item;
+    }
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
+    void setQuantity(int qty)
+    {
+        while (qty < 0)
+        {
+            cout << "Quantity cannot be negative. Enter again: ";
+            cin >> qty;
+        }
+        quantity = qty;
+    }
 
+    void setCost(double c)
+    {
+        while (c < 0)
+        {
+            cout << "Cost cannot be negative. Enter again: ";
+            cin >> c;
+        }
+        cost = c;
+    }
 
-# Fortran module files
-*.mod
-*.smod
+    void setTotalCost()
+    {
+        totalCost = quantity * cost;
+    }
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
+    int getItemNumber()
+    {
+        return itemNumber;
+    }
 
-# Executables
-*.exe
-*.out
-*.app
+    int getQuantity()
+    {
+        return quantity;
+    }
 
-# Build directories
-build/
-Build/
-build-*/
+    double getCost()
+    {
+        return cost;
+    }
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+    double getTotalCost()
+    {
+        return totalCost;
+    }
+};
 
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
+int main()
+{
+    int item, qty;
+    double c;
 
-# vcpkg
-vcpkg_installed/
+    cout << "Enter item number: ";
+    cin >> item;
 
-# debug information files
-*.dwo
+    cout << "Enter quantity: ";
+    cin >> qty;
 
-# test output & cache
-Testing/
-.cache/
+    cout << "Enter cost per item: ";
+    cin >> c;
+
+    Inventory obj = Inventory(item, qty, c);
+
+    cout << "\nInventory Details\n";
+    cout << "Item Number: " << obj.getItemNumber() << endl;
+    cout << "Quantity: " << obj.getQuantity() << endl;
+    cout << "Cost per Item: " << obj.getCost() << endl;
+    cout << "Total Cost: " << obj.getTotalCost() << endl;
+
+    return 0;
+}
